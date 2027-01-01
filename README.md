@@ -10,6 +10,7 @@ Reusable workflows, planner, and measurement machine setup for Joulemark.
 - [`just` recipe contract](docs/just-contract.md) (draft)
 - [Measurement machine setup](docs/machine/setup.md) (draft)
 - [Machine check](machine/check-values.sh)
+- [Reusable CI workflow for language repositories](.github/workflows/language-ci.yml)
 
 ## Does not contain
 
@@ -22,7 +23,7 @@ Reusable workflows, planner, and measurement machine setup for Joulemark.
 
 ## Status
 
-Workflows and planner are not implemented yet.
+The measurement workflows and the planner are not implemented yet.
 
 ## License
 
