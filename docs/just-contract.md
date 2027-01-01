@@ -35,7 +35,7 @@ These repositories extend `install` with an optional variant and add `uninstall`
 | `just build <task> <variant>` | Build one combination |
 | `just run <task> <variant> <size>` | Run one combination without measuring it |
 | `just validate <task> <variant>` | Compare the output with the expected output from `samples` |
-| `just image <variant>` | Build the container image |
+| `just image <variant>` | Optional: build a container image, only for a toolchain that does not run natively |
 
 `install` and `uninstall` are idempotent. Downloads are verified by checksum or signature.
 
