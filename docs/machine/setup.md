@@ -15,8 +15,11 @@ Residual risk: a job that escalates privileges can reach the owner's data and cr
 ## 1. Tools
 
 ```bash
-sudo apt install linux-perf podman uidmap passt nftables
+sudo apt install linux-perf nftables
 ```
+
+Benchmarks run natively. Install `podman uidmap passt` only if a toolchain does not run natively.
+Pin the versions of the system packages that toolchains use, and record them with each measurement.
 
 ## 2. Runner user
 
@@ -26,7 +29,8 @@ sudo chmod 700 /home/*
 ```
 
 - `jm-runner` is not a member of `sudo`, `docker`, or any other privileged group. Membership in `docker` equals root.
-- Containers run with rootless Podman.
+- Benchmark programs run directly as this user, without a container boundary. Only reviewed code may run on this machine; never run code from fork pull requests here.
+- A container image used as an exception runs with rootless Podman.
 - No secrets are stored for this user.
 
 ## 3. Reading energy counters
