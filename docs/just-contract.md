@@ -1,6 +1,6 @@
 # `just` recipe contract
 
-Version: 0.1.0 (draft)
+Version: 0.2.0 (draft)
 
 Every Joulemark repository uses [`just`](https://github.com/casey/just) as its command interface. Pipelines call recipes and contain no language-specific commands.
 
@@ -18,14 +18,14 @@ The pinned `just` version is **1.60.0**, used locally and in CI.
 
 | Recipe | Purpose |
 |---|---|
-| `just setup` | Install or check local prerequisites (not in `language-<name>`, see below) |
+| `just install` | Install or check local prerequisites |
 | `just lint` | Check formatting and static rules |
 | `just test` | Run the repository's tests |
 | `just ci` | Run everything that CI runs for a pull request |
 
 ## Recipes in `language-<name>` repositories
 
-`install` replaces `setup`.
+These repositories extend `install` with an optional variant and add `uninstall`.
 
 | Recipe | Purpose |
 |---|---|
@@ -53,7 +53,7 @@ A JSON document with one entry per combination of task and variant. The values b
 
 ```json
 {
-  "contract": "0.1.0",
+  "contract": "0.2.0",
   "entries": [
     {
       "task": "n-body",
