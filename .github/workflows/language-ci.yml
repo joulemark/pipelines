@@ -1,5 +1,5 @@
-# Lint, test, and validate a language repository. Call it pinned to a commit SHA.
-name: language-ci
+# CI of a language repository. Call it pinned to a commit SHA.
+name: Language CI
 
 on:
   workflow_call:
@@ -8,19 +8,46 @@ permissions:
   contents: read
 
 jobs:
-  ci:
+  commits:
+    name: Conventional Commits
     runs-on: ubuntu-24.04
-    timeout-minutes: 45
+    timeout-minutes: 10
     steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Check out the full history
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
+          fetch-depth: 0
           persist-credentials: false
-      - name: Install just
+      - &just
+        name: Install just
         run: |
           curl -fsSL --proto '=https' -o "$RUNNER_TEMP/just.tar.gz" https://github.com/casey/just/releases/download/1.60.0/just-1.60.0-x86_64-unknown-linux-musl.tar.gz
           echo "c8f0c3c43a4ad4061857a491dce23427f2828f24cff2ebb6dd8d8024ba79a131  $RUNNER_TEMP/just.tar.gz" | sha256sum -c
           mkdir -p "$RUNNER_TEMP/bin"
           tar -xzf "$RUNNER_TEMP/just.tar.gz" -C "$RUNNER_TEMP/bin" just
           echo "$RUNNER_TEMP/bin" >> "$GITHUB_PATH"
-      - run: just install
-      - run: just ci
+      - name: Check the pull request title and commit subjects
+        env:
+          PR_TITLE: ${{ github.event.pull_request.title }}
+          BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
+          HEAD: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: just commit-lint "$BASE" "$HEAD"
+
+  ci:
+    name: Lint, test, and validate
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - name: Check out
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - *just
+      - name: Install the pinned toolchains
+        run: just install
+      - name: Lint (shellcheck, folder layout, shared files, compiler warnings)
+        run: just lint
+      - name: Unit tests
+        run: just test
+      - name: Build and validate every variant
+        run: just verify
