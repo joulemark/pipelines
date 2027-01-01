@@ -1,0 +1,34 @@
+# Check the pull request title and commit subjects against Conventional Commits. Call it pinned to a commit SHA.
+name: Commit lint
+
+on:
+  workflow_call:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    name: Check
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Check out the full history
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Check out the shared rule
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: joulemark/.github
+          ref: 6374511f41aefdfe3a7dbb9b0906b17ea092f5d6
+          path: .commit-lint
+          sparse-checkout: templates/scripts
+          persist-credentials: false
+      - name: Check the pull request title and commit subjects
+        env:
+          PR_TITLE: ${{ github.event.pull_request.title }}
+          BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
+          HEAD: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: bash .commit-lint/templates/scripts/commit-lint.sh "$BASE" "$HEAD"

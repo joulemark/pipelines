@@ -12,6 +12,7 @@ Reusable workflows, planner, and measurement machine setup for Joulemark.
 - [Machine check](machine/check-values.sh)
 - [Reusable CI workflow for language repositories](.github/workflows/language-ci.yml)
 - [Reusable workflow that updates the license year](.github/workflows/update-license.yml)
+- [Reusable Conventional Commits check](.github/workflows/commit-lint.yml) and its [rules](docs/commits.md)
 
 ## Does not contain
 
