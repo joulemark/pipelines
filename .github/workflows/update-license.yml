@@ -1,0 +1,27 @@
+# Open a pull request that updates the copyright year in LICENSE. Call it pinned to a commit SHA.
+name: Update license year
+
+on:
+  workflow_call:
+
+permissions: {}
+
+jobs:
+  update:
+    name: Update the copyright year
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - name: Check out the full history
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+      - name: Open a pull request if the year is outdated
+        uses: FantasticFiasco/action-update-license-year@f180e962fa988db222d8f03ef4636750312d1b3d # v3.0.4
+        with:
+          token: ${{ github.token }}
+          prTitle: "chore: update the license year"
+          commitTitle: "chore: update the license year"
